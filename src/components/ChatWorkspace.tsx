@@ -40,7 +40,7 @@ function buildGitHubFileLink(repoUrl: string, src: SourceCitation): string | nul
   if (!repoUrl.startsWith('https://github.com/')) return null;
   const base = repoUrl.replace(/\/+$/, '').replace(/\.git$/, '');
   const filePath = getCitationPath(src).replace(/^\/+/, '');
-  if (!filePath || filePath === 'unknown-file') return null;
+  if (!filePath || filePath === 'unknown-file' || filePath === '__REPO_OVERVIEW__.md') return null;
 
   const lineAnchor =
     src.start_line && src.end_line
